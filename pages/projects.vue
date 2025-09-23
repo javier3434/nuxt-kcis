@@ -91,6 +91,15 @@ const navigationItems = ref([
           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2DNexLaZ6i4IaLXYT8e7AsK3BkMvis_f7iw&s",
           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo9ZMzEIOwklMVioIiJBYnUZ9VVh0uwcHpDA&s",
           "https://www.investopedia.com/thmb/QYWqTkyDW-yfpVsjmAP0Mf2bw2Y=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/project-management.asp-Final-0c4cd7f77aad40228e7311783c27f728.png",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2DNexLaZ6i4IaLXYT8e7AsK3BkMvis_f7iw&s",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo9ZMzEIOwklMVioIiJBYnUZ9VVh0uwcHpDA&s",
+          "https://www.investopedia.com/thmb/QYWqTkyDW-yfpVsjmAP0Mf2bw2Y=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/project-management.asp-Final-0c4cd7f77aad40228e7311783c27f728.png",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2DNexLaZ6i4IaLXYT8e7AsK3BkMvis_f7iw&s",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo9ZMzEIOwklMVioIiJBYnUZ9VVh0uwcHpDA&s",
+          "https://www.investopedia.com/thmb/QYWqTkyDW-yfpVsjmAP0Mf2bw2Y=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/project-management.asp-Final-0c4cd7f77aad40228e7311783c27f728.png",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2DNexLaZ6i4IaLXYT8e7AsK3BkMvis_f7iw&s",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo9ZMzEIOwklMVioIiJBYnUZ9VVh0uwcHpDA&s",
+          "https://www.investopedia.com/thmb/QYWqTkyDW-yfpVsjmAP0Mf2bw2Y=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/project-management.asp-Final-0c4cd7f77aad40228e7311783c27f728.png",
         ],
       },
     ],
@@ -290,6 +299,8 @@ const navigationItems = ref([
                                         :pagination="{
                                           clickable: true,
                                         }"
+                                        slides-per-view="1"
+                                        slides-per-group="1"
                                       >
                                         <swiper-slide
                                           v-for="(
