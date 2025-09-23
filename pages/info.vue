@@ -1,86 +1,159 @@
 <script setup>
+import { onMounted } from 'vue'
+import ImageWithFallback from '~/components/ui/ImageWithFallback.vue'
+
 definePageMeta({
   layout: 'default',
 })
 useHead({
-  title: useI18n().t('nav.info')
+  title: useI18n().t('nav.services')
 })
 
-// 资讯中心数据
-const news = [
+// 用于追踪当前活动菜单项
+const activeSection = ref('company-news');
+
+// 处理导航点击事件
+const scrollToSection = (sectionId) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+    activeSection.value = sectionId;
+  }
+};
+
+// 监听滚动事件以更新活动菜单项
+const setupScrollSpy = () => {
+  if (process.client) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            activeSection.value = entry.target.id;
+          }
+        });
+      },
+      { threshold: 0.5 } // 当元素有50%进入视口时触发
+    );
+
+    // 监听所有内容区域
+    const sections = document.querySelectorAll('section[id]');
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  }
+};
+
+// 处理文章点击事件
+const navigateToArticle = (articleId) => {
+  // 这里可以导航到文章详情页面
+  // 例如: navigateTo(`/articles/${articleId}`)
+  console.log('Navigate to article:', articleId);
+  // 临时实现：可以在这里添加实际的导航逻辑
+  navigateTo(`/articles/${articleId}`);
+};
+
+// 在组件挂载后设置滚动监听
+onMounted(() => {
+  setupScrollSpy();
+});
+
+// 导航菜单数据
+const navigationItems = [
+  {
+    id: "company-news",
+    title: "公司動態",
+    icon: "i-heroicons-building-office",
+    children: [
+      { title: "KCIS 正式取得越南施工監理顧問執照", time: "2025-08-25", id: "news-1"},
+      { title: "榮獲 2025 年越南工程顧問協會推薦廠商", time: "2025-08-24", id: "news-2"},
+      { title: "我們參與越南胡志明建築論壇並發表主題演講", time: "2025-08-23", id: "news-3"},
+    ]
+  },
+  {
+    id: "policy-regulations",
+    title: "政策與法規動態",
+    icon: "i-heroicons-scale",
+    children: [
+      { title: "越南 2025 建築法修訂通過：5 大重點變革", time: "2025-08-22", id: "policy-1" },
+      { title: "施工許可縮短流程！新政策預計年底生效", time: "2025-08-21", id: "policy-2" },
+      { title: "越南稅務與投資優惠條件更新（2025）", time: "2025-08-20", id: "policy-3" },
+    ]
+  },
+  {
+    id: "engineering-insights",
+    title: "工程觀點與實務分享",
+    icon: "i-heroicons-light-bulb",
+    children: [
+      { title: "台商業主常見三大施工合約誤區與避險建議", time: "2025-08-19", id: "insight-1" },
+      { title: "你是否忽略了預算中的「地下水處理成本」？", time: "2025-08-18", id: "insight-2" },
+      { title: "在越南設廠，該自建還是找總包？3 分鐘決策建議", time: "2025-08-17", id: "insight-3" },
+    ]
+  },
+];
+
+// 服务项目数据
+const services = [
   {
     id: 1,
-    title: 'KCIS獲得2025年行業創新獎',
-    category: '公司新聞',
-    date: '2025-08-25',
-    summary: 'KCIS憑藉在智能建築領域的創新解決方案，榮獲2025年度行業創新獎。',
-    content: '近日，KCIS憑藉在智能建築領域的創新解決方案，榮獲2025年度行業創新獎。該獎項是對公司在技術創新和服務品質方面卓越表現的認可。KCIS的解決方案在提高建築能源效率和用戶體驗方面取得了顯著成效，受到了行業專家的一致好評。',
-    image: '/placeholder-news.jpg',
-    tags: ['獎項', '創新', '智能建築']
+    icon: 'heroicons:code-bracket',
+    title: '技術諮詢服務',
+    description: '提供專業的技術諮詢服務，針對各類技術問題提供解決方案和專業建議。我們的專家團隊擁有豐富的行業經驗，能夠協助客戶解決各種技術挑戰。'
   },
   {
     id: 2,
-    title: 'KCIS與越南科技大學展開技術合作',
-    category: '合作夥伴',
-    date: '2025-07-15',
-    summary: 'KCIS與越南科技大學簽署合作協議，共同推進建築技術創新研究。',
-    content: 'KCIS與越南科技大學工程學院正式簽署合作協議，雙方將在建築技術創新領域展開深入合作。此次合作將結合KCIS的行業實踐經驗和越南科技大學的學術研究優勢，共同推進建築技術的創新發展，培養相關領域的人才。',
-    image: '/placeholder-news.jpg',
-    tags: ['合作', '教育', '技術研發']
+    icon: 'heroicons:rectangle-stack',
+    title: '項目管理服務',
+    description: '提供全面的項目管理服務，從項目規劃、執行到監控和交付，確保項目按時、按質、按預算完成。我們採用先進的項目管理方法和工具，確保項目成功實施。'
   },
   {
     id: 3,
-    title: '綠色建築：KCIS的可持續發展方案',
-    category: '技術文章',
-    date: '2025-06-10',
-    summary: 'KCIS分享綠色建築解決方案，助力行業可持續發展。',
-    content: '隨著環保意識的增強，綠色建築成為行業發展的重要方向。KCIS基於多年的項目經驗，開發了一系列綠色建築解決方案，包括能源管理系統、智能控制平台等，有效降低建築能耗，減少碳排放，為行業可持續發展做出貢獻。',
-    image: '/placeholder-news.jpg',
-    tags: ['綠色建築', '可持續發展', '技術方案']
+    icon: 'heroicons:chart-bar',
+    title: '數據分析服務',
+    description: '利用先進的數據分析技術，幫助客戶從海量數據中提取有價值的信息，支持決策制定。我們的分析師團隊具備專業的數據處理和分析能力，為客戶提供深入的數據洞察。'
   },
   {
     id: 4,
-    title: 'KCIS完成九龍灣大型商業項目',
-    category: '項目新聞',
-    date: '2025-05-20',
-    summary: 'KCIS成功完成九龍灣大型商業項目，展現專業實力。',
-    content: 'KCIS近日成功完成位於九龍灣的大型商業項目，該項目包括智能建築系統、能源管理平台等多項創新技術的應用，不僅提高了建築的運營效率，還為用戶創造了舒適、便捷的環境。項目的順利完成再次展現了KCIS的專業實力和項目管理能力。',
-    image: '/placeholder-news.jpg',
-    tags: ['項目', '商業建築', '案例分享']
+    icon: 'heroicons:light-bulb',
+    title: '創新解決方案',
+    description: '開發創新的解決方案，幫助客戶應對業務挑戰，提升競爭力。我們注重將前沿技術與實際業務需求相結合，為客戶提供具有創新性和實用性的解決方案。'
   },
   {
     id: 5,
-    title: '數字化轉型：建築行業的新機遇',
-    category: '行業趨勢',
-    date: '2025-04-15',
-    summary: 'KCIS解析建築行業數字化轉型趨勢及機遇。',
-    content: '數字化轉型正在重塑建築行業的發展模式和競爭格局。KCIS基於對行業趨勢的深入分析，認為數字化轉型將為建築行業帶來效率提升、成本降低和用戶體驗改善等多方面的機遇。企業應積極擁抱數字化技術，推動業務模式創新和服務升級。',
-    image: '/placeholder-news.jpg',
-    tags: ['數字化', '行業趨勢', '技術創新']
+    icon: 'heroicons:wrench-screwdriver',
+    title: '系統優化服務',
+    description: '為客戶現有系統提供優化服務，提升系統性能和效率。我們的技術團隊具備豐富的系統優化經驗，能夠識別系統瓶頸並實施有效的優化措施。'
   },
   {
     id: 6,
-    title: 'KCIS參加2025越南建築技術展',
-    category: '活動新聞',
-    date: '2025-03-10',
-    summary: 'KCIS亮相2025越南建築技術展，展示最新解決方案。',
-    content: 'KCIS作為行業領先企業參加了2025越南建築技術展，展示了公司最新的智能建築解決方案和技術成果。展會期間，KCIS的展台吸引了眾多參觀者的關注，公司代表還應邀在技術論壇上發表演講，分享了對行業發展趨勢的見解。',
-    image: '/placeholder-news.jpg',
-    tags: ['展會', '技術展示', '行業活動']
+    icon: 'heroicons:academic-cap',
+    title: '培訓與教育',
+    description: '提供專業的培訓和教育服務，幫助客戶團隊掌握必要的知識和技能。我們的培訓課程由行業專家設計和授課，內容豐富且實用性強。'
   }
 ]
 
-// 筛选选项
-const categories = ['全部', '公司新聞', '項目新聞', '技術文章', '行業趨勢', '活動新聞', '合作夥伴']
-const selectedCategory = ref('全部')
-
-// 根据分类筛选新闻
-const filteredNews = computed(() => {
-  if (selectedCategory.value === '全部') {
-    return news
+// 服务流程
+const processes = [
+  {
+    step: 1,
+    title: '需求分析',
+    description: '深入了解客戶需求，分析業務流程和挑戰點'
+  },
+  {
+    step: 2,
+    title: '方案制定',
+    description: '根據需求分析結果，制定專業的解決方案'
+  },
+  {
+    step: 3,
+    title: '方案實施',
+    description: '按計劃執行解決方案，確保質量和進度'
+  },
+  {
+    step: 4,
+    title: '評估優化',
+    description: '評估實施效果，進行必要的調整和優化'
   }
-  return news.filter(item => item.category === selectedCategory.value)
-})
+]
 </script>
 
 <template>
@@ -93,165 +166,83 @@ const filteredNews = computed(() => {
       </div>
     </section>
 
-    <!-- 资讯筛选 -->
-    <section class="py-8 border-b">
+    <!-- 主要内容区域 - 左右布局 -->
+    <section class="py-8">
       <div class="container mx-auto px-4">
-        <div class="flex flex-wrap justify-center gap-4">
-          <button 
-            v-for="category in categories" 
-            :key="category"
-            @click="selectedCategory = category"
-            class="px-4 py-2 rounded-md transition-colors"
-            :class="selectedCategory === category ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
-          >
-            {{ category }}
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 资讯列表 -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div 
-            v-for="item in filteredNews" 
-            :key="item.id"
-            class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow"
-          >
-            <div class="h-48 bg-gray-200 flex items-center justify-center">
-              <p class="text-gray-500">新聞圖片</p>
-            </div>
-            <div class="p-6">
-              <div class="flex justify-between items-center mb-3">
-                <span class="bg-red-100 text-red-600 text-sm px-2 py-1 rounded">{{ item.category }}</span>
-                <span class="text-gray-500 text-sm">{{ item.date }}</span>
-              </div>
-              <h3 class="text-xl font-bold mb-3">{{ item.title }}</h3>
-              <p class="text-gray-600 mb-4">{{ item.summary }}</p>
-              
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span 
-                  v-for="(tag, index) in item.tags" 
-                  :key="index"
-                  class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded"
+        <div class="flex flex-col lg:flex-row gap-8">
+          <!-- 左侧固定导航菜单 -->
+          <aside class="lg:w-1/4 lg:sticky lg:top-28 lg:self-start">
+            <div class="bg-white rounded-lg shadow-md p-6">
+              <!-- <h3 class="text-lg font-bold mb-6 text-gray-800">導航菜單</h3> -->
+              <nav class="space-y-2">
+                <button
+                  v-for="item in navigationItems"
+                  :key="item.id"
+                  :class="[
+                    'flex items-center px-3 py-2 w-full text-left rounded-lg transition-colors',
+                    activeSection === item.id 
+                      ? 'bg-red-50 text-red-600 font-medium' 
+                      : 'text-gray-700 hover:bg-red-50 hover:text-red-600'
+                  ]"
+                  @click="scrollToSection(item.id)"
                 >
-                  #{{ tag }}
-                </span>
-              </div>
-              
-              <button class="text-red-600 hover:text-red-700 font-medium flex items-center">
-                閱讀更多
-                <Icon name="heroicons:arrow-right" class="ml-2 w-5 h-5" />
-              </button>
+                  <UIcon
+                    :name="item.icon"
+                    :class="[
+                      'w-5 h-5 mr-2',
+                      activeSection === item.id ? 'text-red-600' : 'text-gray-600'
+                    ]"
+                  />
+                  <span class="font-medium">{{ item.title }}</span>
+                </button>
+              </nav>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </aside>
 
-    <!-- 订阅信息 -->
-    <section class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl font-bold mb-6">訂閱我們的資訊</h2>
-          <p class="text-gray-600 mb-8">
-            訂閱KCIS的電子通訊，獲取最新的公司動態、行業趨勢和技術資訊。
-          </p>
-          
-          <div class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-            <input 
-              type="email" 
-              placeholder="您的電子郵件" 
-              class="flex-grow px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
-            />
-            <button class="bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-6 rounded-md transition-colors">
-              訂閱
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+          <!-- 右侧内容区域 -->
+          <main class="lg:w-3/4">
+            <div class="space-y-16">
+              <!-- 使用v-for循环生成每个服务类别的内容 -->
+              <section 
+                v-for="item in navigationItems" 
+                :key="item.id"
+                :id="item.id" 
+                class="scroll-mt-8"
+              >
+                <div class="bg-white rounded-lg shadow-md p-8">
+                  <h2 class="text-3xl font-bold mb-8 text-gray-800 flex items-center">
+                    <UIcon
+                      :name="item.icon"
+                      class="w-8 h-8 mr-3 text-red-600"
+                    />
+                    {{ item.title }}
+                  </h2>
 
-    <!-- 资源下载 -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold mb-12 text-center">資源中心</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="bg-white p-6 rounded-lg shadow-md">
-            <div class="text-red-600 mb-4">
-              <Icon name="heroicons:document-text" class="w-12 h-12" />
+                  <div v-if="item.children" class="mt-8 space-y-4">
+                    <article 
+                      v-for="(article, articleIndex) in item.children" 
+                      :key="`${item.id}-${articleIndex}`"
+                      class="bg-gray-50 p-6 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer border border-gray-200"
+                      @click="navigateToArticle(article.id)"
+                    >
+                      <div class="flex justify-between items-start">
+                        <h3 class="font-semibold text-gray-800 text-lg mb-2 flex-1 hover:text-red-600 transition-colors">
+                          {{ article.title }}
+                        </h3>
+                        <time class="text-sm text-gray-500 ml-4 whitespace-nowrap">
+                          {{ article.time }}
+                        </time>
+                      </div>
+                      <div class="flex items-center text-red-600 text-sm font-medium">
+                        <span>閱讀更多</span>
+                        <UIcon name="i-heroicons-arrow-right" class="w-4 h-4 ml-1" />
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
             </div>
-            <h3 class="text-xl font-bold mb-3">技術白皮書</h3>
-            <p class="text-gray-600 mb-4">
-              下載我們的技術白皮書，了解行業最新技術發展和應用案例。
-            </p>
-            <button class="text-red-600 hover:text-red-700 font-medium flex items-center">
-              下載白皮書
-              <Icon name="heroicons:arrow-down-tray" class="ml-2 w-5 h-5" />
-            </button>
-          </div>
-          
-          <div class="bg-white p-6 rounded-lg shadow-md">
-            <div class="text-red-600 mb-4">
-              <Icon name="heroicons:presentation-chart-line" class="w-12 h-12" />
-            </div>
-            <h3 class="text-xl font-bold mb-3">案例研究</h3>
-            <p class="text-gray-600 mb-4">
-              查看我們的成功案例研究，了解我們如何幫助客戶解決實際問題。
-            </p>
-            <button class="text-red-600 hover:text-red-700 font-medium flex items-center">
-              查看案例
-              <Icon name="heroicons:arrow-right" class="ml-2 w-5 h-5" />
-            </button>
-          </div>
-          
-          <div class="bg-white p-6 rounded-lg shadow-md">
-            <div class="text-red-600 mb-4">
-              <Icon name="heroicons:video-camera" class="w-12 h-12" />
-            </div>
-            <h3 class="text-xl font-bold mb-3">視頻資料</h3>
-            <p class="text-gray-600 mb-4">
-              觀看我們的技術演示和專家訪談視頻，獲取更直觀的信息。
-            </p>
-            <button class="text-red-600 hover:text-red-700 font-medium flex items-center">
-              觀看視頻
-              <Icon name="heroicons:arrow-right" class="ml-2 w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 常见问题 -->
-    <section class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto">
-          <h2 class="text-3xl font-bold mb-12 text-center">常見問題</h2>
-          
-          <div class="space-y-6">
-            <div class="bg-white p-6 rounded-lg shadow-md">
-              <h3 class="text-xl font-bold mb-3">如何獲取KCIS的最新資訊？</h3>
-              <p class="text-gray-600">
-                您可以通過訂閱我們的電子通訊、關注社交媒體賬號或定期訪問本網站的資訊中心頁面獲取KCIS的最新資訊。
-              </p>
-            </div>
-            
-            <div class="bg-white p-6 rounded-lg shadow-md">
-              <h3 class="text-xl font-bold mb-3">如何下載技術資料？</h3>
-              <p class="text-gray-600">
-                您可以在本頁面的「資源中心」部分找到各類技術資料，點擊相應的下載按鈕即可獲取資料。部分專業資料可能需要填寫簡單的表單後才能下載。
-              </p>
-            </div>
-            
-            <div class="bg-white p-6 rounded-lg shadow-md">
-              <h3 class="text-xl font-bold mb-3">如何聯繫KCIS獲取更多信息？</h3>
-              <p class="text-gray-600">
-                如需獲取更多信息，您可以通過「聯繫我們」頁面填寫表單，或直接致電我們的客戶服務熱線。我們的團隊將很樂意為您提供幫助。
-              </p>
-            </div>
-          </div>
+          </main>
         </div>
       </div>
     </section>

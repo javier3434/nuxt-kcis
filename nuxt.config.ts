@@ -16,7 +16,8 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxtjs/i18n',
     '@nuxtjs/sitemap',
-    '@nuxtjs/seo'
+    '@nuxtjs/seo',
+    'nuxt-swiper'
   ],
 
   i18n: {

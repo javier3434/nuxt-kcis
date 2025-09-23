@@ -68,6 +68,7 @@ const projects = [
 </script>
 
 <template>
+  <div>11</div>
   <div v-if="false">
     <!-- 首页横幅 -->
     <section class="bg-gray-100 py-20">
