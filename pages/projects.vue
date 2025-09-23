@@ -1,6 +1,5 @@
 <script setup>
 import { onMounted, nextTick } from "vue";
-import ImageWithFallback from "~/components/ui/ImageWithFallback.vue";
 
 definePageMeta({
   layout: "default",
@@ -25,13 +24,11 @@ const formatPrice = (price) => {
 };
 
 // 处理鼠标悬停事件
-const startAutoplay = (project,index,projectIndex) => {
-  console.log('%c@@@@project,index','background: gray; color: white; font-size: 16px;',project,index,projectIndex);
-  console.log('%c@@@@navigationItems.value[index].children[projectIndex]','background: gray; color: white; font-size: 16px;',navigationItems.value[index].children[projectIndex]);
+const startAutoplay = (project, index, projectIndex) => {
   navigationItems.value[index].children[projectIndex].isHovered = true;
 };
 
-const stopAutoplay = (project,index,projectIndex) => {
+const stopAutoplay = (project, index, projectIndex) => {
   navigationItems.value[index].children[projectIndex].isHovered = false;
 };
 
@@ -98,152 +95,85 @@ const navigationItems = ref([
       },
     ],
   },
-  // {
-  //   id: "2023",
-  //   title: "2023",
-  //   children: [
-  //     {
-  //       companyName: "BOSS(台灣)",
-  //       location: "同奈松梅工業區",
-  //       dimension: "14755",
-  //       price: "60000000000",
-  //       duty: "工程顧問、工程監造",
-  //       images: [],
-  //     },
-  //     {
-  //       companyName: "JEHONG(台灣)",
-  //       location: "南定亮東工業區",
-  //       dimension: "30600",
-  //       price: "60000000000",
-  //       duty: "工程顧問、工程監造",
-  //       images: [],
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "2024",
-  //   title: "2024",
-  //   children: [
-  //     {
-  //       companyName: "佳智科技(台灣)",
-  //       location: "永福霸善工業區",
-  //       dimension: "15013.7",
-  //       price: "120000000000",
-  //       duty: "工程顧問、工程監造、買廠驗收",
-  //       images: [],
-  //     },
-  //     {
-  //       companyName: "茂新科技(台灣)",
-  //       location: "平陽北新淵工業區",
-  //       dimension: "55666.02",
-  //       price: "60000000000",
-  //       duty: "結構審查、機電設計",
-  //       images: [],
-  //     },
-  //     {
-  //       companyName: "亞台富士(台灣)",
-  //       location: "同奈隆城工業區",
-  //       dimension: "27174.3",
-  //       price: "120000000000",
-  //       duty: "工程顧問",
-  //       images: [],
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "2025",
-  //   title: "2025",
-  //   children: [
-  //     {
-  //       companyName: "嘉恆電子(台灣)",
-  //       location: "北寧工業區",
-  //       dimension: "10600",
-  //       price: "80000000000",
-  //       duty: "工程顧問、工程監造",
-  //       images: [],
-  //     },
-  //     {
-  //       companyName: "正文科技(台灣)",
-  //       location: "寧平同文一工業區",
-  //       dimension: "23996.5",
-  //       price: "45000000000",
-  //       duty: "工程顧問、工程監造",
-  //       images: [],
-  //     },
-  //   ],
-  // },
-])
-
-//轮播图
-
-import { useSwiper } from "#imports";
-// Create 10 slides
-const containerRef = ref(null);
-// const slides = ref(Array.from({ length: 10 }));
-
-const swiperBasicRef = ref(null);
-const swiperCreativeRef = ref(null);
-const swiper1 = useSwiper(swiperBasicRef);
-useSwiper(swiperCreativeRef, {
-  effect: "creative",
-  // autoplay: {
-  //   delay: 8000,
-  //   disableOnInteraction: true,
-  // },
-  creativeEffect: {
-    prev: {
-      translate: ["-125%", 0, -800],
-      rotate: [0, 0, -90],
-    },
-    next: {
-      translate: ["125%", 0, -800],
-      rotate: [0, 0, 90],
-    },
+  {
+    id: "2023",
+    title: "2023",
+    children: [
+      {
+        companyName: "BOSS(台灣)",
+        location: "同奈松梅工業區",
+        dimension: "14755",
+        price: "60000000000",
+        duty: "工程顧問、工程監造",
+        images: [],
+      },
+      {
+        companyName: "JEHONG(台灣)",
+        location: "南定亮東工業區",
+        dimension: "30600",
+        price: "60000000000",
+        duty: "工程顧問、工程監造",
+        images: [],
+      },
+    ],
   },
-});
-
-const slides = ref(
-  Array.from({ length: 10 }, (_, idx) => {
-    const r = Math.floor(Math.random() * 256);
-    const g = Math.floor(Math.random() * 256);
-    const b = Math.floor(Math.random() * 256);
-
-    const contrast =
-      r * 0.299 + g * 0.587 + b * 0.114 > 186 ? "black" : "white";
-
-    return {
-      id: idx + 1,
-      bg: `rgb(${r}, ${g}, ${b})`,
-      color: contrast,
-    };
-  })
-);
+  {
+    id: "2024",
+    title: "2024",
+    children: [
+      {
+        companyName: "佳智科技(台灣)",
+        location: "永福霸善工業區",
+        dimension: "15013.7",
+        price: "120000000000",
+        duty: "工程顧問、工程監造、買廠驗收",
+        images: [],
+      },
+      {
+        companyName: "茂新科技(台灣)",
+        location: "平陽北新淵工業區",
+        dimension: "55666.02",
+        price: "60000000000",
+        duty: "結構審查、機電設計",
+        images: [],
+      },
+      {
+        companyName: "亞台富士(台灣)",
+        location: "同奈隆城工業區",
+        dimension: "27174.3",
+        price: "120000000000",
+        duty: "工程顧問",
+        images: [],
+      },
+    ],
+  },
+  {
+    id: "2025",
+    title: "2025",
+    children: [
+      {
+        companyName: "嘉恆電子(台灣)",
+        location: "北寧工業區",
+        dimension: "10600",
+        price: "80000000000",
+        duty: "工程顧問、工程監造",
+        images: [],
+      },
+      {
+        companyName: "正文科技(台灣)",
+        location: "寧平同文一工業區",
+        dimension: "23996.5",
+        price: "45000000000",
+        duty: "工程顧問、工程監造",
+        images: [],
+      },
+    ],
+  },
+]);
 </script>
 
 <template>
   <div>
-    <div class="swiper-wrapper">
-      <div class="swiper-wrapper__inner">
-        <ClientOnly>
-          <swiper-container
-            class="swiper-basic"
-            :loop="true"
-            :pagination="{
-              clickable: true,
-            }"
-          >
-            <swiper-slide
-              v-for="slide in slides"
-              :key="`slide-basic-${slide.id}`"
-              class="swiper-slide"
-              :style="`background-color: ${slide.bg}; color: ${slide.color};`"
-            >
-              {{ slide.id }}
-            </swiper-slide>
-          </swiper-container>
-        </ClientOnly>
-      </div>
-    </div>
     <!-- 工程实绩横幅 -->
     <section class="bg-gray-100 py-16">
       <div class="container mx-auto px-4">
@@ -283,7 +213,7 @@ const slides = ref(
           <main class="lg:w-3/4">
             <div class="space-y-16">
               <section
-                v-for="(item,index) in navigationItems"
+                v-for="(item, index) in navigationItems"
                 :key="item.id"
                 :id="item.id"
                 class="scroll-mt-8"
@@ -309,7 +239,9 @@ const slides = ref(
                           <div
                             v-if="project.images && project.images.length > 0"
                             class="relative rounded-lg overflow-hidden max-h-96 group cursor-pointer"
-                            @mouseenter="startAutoplay(project,index,projectIndex)"
+                            @mouseenter="
+                              startAutoplay(project, index, projectIndex)
+                            "
                           >
                             <!-- 桌面端：默认显示第一张图片 -->
                             <div class="hidden lg:block">
@@ -324,50 +256,61 @@ const slides = ref(
                               </div>
 
                               <!-- 悬停时的轮播图弹窗 -->
-                              <div
-                                v-if="project.isHovered"
-                                class="fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-300"
+                              <Transition
+                                enter-active-class="transition-all duration-300 ease-out"
+                                enter-from-class="opacity-0 scale-95"
+                                enter-to-class="opacity-100 scale-100"
+                                leave-active-class="transition-all duration-200 ease-in"
+                                leave-from-class="opacity-100 scale-100"
+                                leave-to-class="opacity-0 scale-95"
                               >
-                                <!-- 灰色遮罩层 -->
-                                <div 
-                                  class="absolute inset-0 bg-gray-900 opacity-90"
-                                  @mouseenter="stopAutoplay(project,index,projectIndex)"
-                                ></div>
-                                
-                                <!-- 轮播图容器 -->
-                                <div class="relative z-10 p-4 max-w-[60vw] transform scale-100 transition-transform duration-300">          
-                                  <ClientOnly>
-                                    <swiper-container
-                                      :ref="`swiper-${project.companyName}-${projectIndex}`"
-                                      class="w-full h-full rounded-lg overflow-hidden shadow-2xl"
-                                      :loop="true"
-                                      :autoplay="{
-                                        delay: 1000,
-                                        disableOnInteraction: false,
-                                      }"
-                                      :pagination="{
-                                        clickable: true,
-                                      }"
-                                    >
-                                      <swiper-slide
-                                        v-for="(
-                                          image, imageIndex
-                                        ) in project.images"
-                                        :key="`slide-${project.companyName}-${imageIndex}`"
-                                        class="w-full h-full"
+                                <div
+                                  v-if="project.isHovered"
+                                  class="fixed inset-0 z-50 flex items-center justify-center"
+                                >
+                                  <!-- 灰色遮罩层 -->
+                                  <div
+                                    class="absolute inset-0 bg-gray-900 opacity-90 transition-opacity duration-300"
+                                    @mouseenter="
+                                      stopAutoplay(project, index, projectIndex)
+                                    "
+                                  ></div>
+
+                                  <!-- 轮播图容器 -->
+                                  <div class="relative z-10 p-4 max-w-[60vw]">
+                                    <ClientOnly>
+                                      <swiper-container
+                                        :ref="`swiper-${project.companyName}-${projectIndex}`"
+                                        class="w-full h-full rounded-lg overflow-hidden shadow-2xl"
+                                        :loop="true"
+                                        :autoplay="{
+                                          delay: 2000,
+                                          disableOnInteraction: false,
+                                        }"
+                                        :pagination="{
+                                          clickable: true,
+                                        }"
                                       >
-                                        <img
-                                          :src="image"
-                                          :alt="`${
-                                            project.companyName
-                                          } 项目图片 ${imageIndex + 1}`"
-                                          class="w-full h-full object-contain"
-                                        />
-                                      </swiper-slide>
-                                    </swiper-container>
-                                  </ClientOnly>
+                                        <swiper-slide
+                                          v-for="(
+                                            image, imageIndex
+                                          ) in project.images"
+                                          :key="`slide-${project.companyName}-${imageIndex}`"
+                                          class="w-full h-full"
+                                        >
+                                          <img
+                                            :src="image"
+                                            :alt="`${
+                                              project.companyName
+                                            } 项目图片 ${imageIndex + 1}`"
+                                            class="w-full h-full object-contain"
+                                          />
+                                        </swiper-slide>
+                                      </swiper-container>
+                                    </ClientOnly>
+                                  </div>
                                 </div>
-                              </div>
+                              </Transition>
                             </div>
 
                             <!-- 移动端：直接显示轮播图 -->
@@ -377,9 +320,9 @@ const slides = ref(
                                   :ref="`swiper-mobile-${project.companyName}-${projectIndex}`"
                                   class="w-full h-full"
                                   :loop="true"
-                                  :autoplay="false&&{
-                                    // delay: 3000,
-                                    // disableOnInteraction: false,
+                                  :autoplay="{
+                                    delay: 2000,
+                                    disableOnInteraction: false,
                                   }"
                                   :pagination="{
                                     clickable: true,
@@ -479,5 +422,4 @@ const slides = ref(
     </section>
   </div>
 </template>
-<style scoped>
-</style>
+<style scoped></style>
