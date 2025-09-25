@@ -100,6 +100,27 @@
 const route = useRoute()
 const slug = route.params.slug
 
+// 导入配置文件获取NotionID
+import BLOG from '~/blog.config.js';
+const notionPageId = BLOG.NOTION_PAGE_ID;
+
+// 使用服务端数据获取
+const { data, pending, error } = await useFetch(`/api/notion/posts/${slug}`, {
+  // 使用SSR模式，确保服务端渲染
+  server: true,
+  // 缓存策略，相同slug复用缓存数据
+  key: `post-${slug}-${notionPageId}`,
+  // 服务端缓存，避免多次请求同一数据
+  cache: 'cache',
+  // 添加notionId查询参数
+  query: {
+    notionId: notionPageId
+  }
+})
+
+const post = computed(() => data.value?.data?.post)
+const content = computed(() => data.value?.data?.content)
+
 // 设置页面元数据
 useHead({
   title: computed(() => post.value?.title ? `${post.value.title} - KCIS Blog` : 'KCIS Blog'),
@@ -110,12 +131,6 @@ useHead({
     }
   ]
 })
-
-// 获取文章数据
-const { data, pending, error } = await useFetch(`/api/notion/posts/${slug}`)
-
-const post = computed(() => data.value?.data?.post)
-const content = computed(() => data.value?.data?.content)
 
 // 格式化日期
 const formatDate = (dateString) => {

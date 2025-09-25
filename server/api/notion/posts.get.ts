@@ -9,12 +9,14 @@ export default defineEventHandler(async (event) => {
     const search = query.search as string || ''
     const category = query.category as string || ''
     const tag = query.tag as string || ''
+    // 使用传入的notionId参数，如果没有则使用配置文件中的默认值
+    const notionId = query.notionId as string || BLOG.NOTION_PAGE_ID
 
-    console.log('API调用参数:', { page, limit, search, category, tag })
+    console.log('API调用参数:', { page, limit, search, category, tag, notionId })
 
     // 获取所有数据
     const siteData = await getGlobalData({
-      pageId: BLOG.NOTION_PAGE_ID,
+      pageId: notionId,
       from: 'posts-api'
     })
 

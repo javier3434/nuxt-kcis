@@ -3,11 +3,15 @@ import BLOG from '~/blog.config.js'
 
 export default defineEventHandler(async (event) => {
   try {
-    console.log('获取标签列表')
+    const query = getQuery(event)
+    // 使用传入的notionId参数，如果没有则使用配置文件中的默认值
+    const notionId = query.notionId as string || BLOG.NOTION_PAGE_ID
+    
+    console.log('获取标签列表', { notionId })
 
     // 获取所有数据
     const siteData = await getGlobalData({
-      pageId: BLOG.NOTION_PAGE_ID,
+      pageId: notionId,
       from: 'tags-api'
     })
 
